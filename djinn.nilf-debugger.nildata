@@ -1,0 +1,24 @@
+nildata 1
+object
+  schema is "djinn.project.v1"
+  name is "nilf-debugger"
+  version is "v1-rc.1"
+  build is an object
+    driver is "cmake-unit"
+    target is "nildebugger"
+    packageFiles is an array
+      item is "CMakeLists.txt"
+      item is "README.md"
+      item is "SECURITY.md"
+      item is "contributors.md"
+      item is "dap.cpp"
+      item is "dap.hpp"
+      item is "debugger_core.cpp"
+      item is "debugger_core.hpp"
+      item is "docs"
+      item is "main.cpp"
+      item is "notebook"
+      item is "tests"
+    end array
+  end object
+end object
