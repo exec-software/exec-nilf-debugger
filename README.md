@@ -37,8 +37,11 @@ real function frame without inventing a source path. Synthetic `nillib://`
 identities are diagnostic keys only; this adapter cannot serve embedded-source
 documents until the debug artifact carries a source capsule.
 
-DAP `launch` accepts `program`, `args`, `cwd`, `stopOnEntry` (default true), and
-`memoryMode` (`safe`/`gc`, default safe; `unsafe`/`manual` explicitly opt in).
+DAP `launch` accepts `program`, `args`, `cwd`, `stopOnEntry` (default true),
+`memoryMode` (`safe`/`gc` by default, or `unsafe`/`manual`) and the optional
+boolean [`strictBounds`](docs/design/NIL-0223-honor-strict-bounds-on-dap-launch.md)
+(default false). Forward `strictBounds` from `nilbuild debug-build` so an
+out-of-range array access raises a fault when the project requests it.
 Only one launch is accepted per adapter process. It exposes the main VM as one
 thread; isolated parallel workers finish before their parent instruction
 returns and are not separately step-debugged.
@@ -84,7 +87,7 @@ their control protocol; a program input read encounters explicit EOF.
 
 ## Source package
 
-[NIL Framework](https://github.com/exec-software/exec-nil-framework) mounts this
+[NIL Framework](https://github.com/exec-software/exec-nilf) mounts this
 unit at `nildebugger`. The [Execute project](djinn.nilf-debugger.nildata) and
 [version](version) identify the source archive independently of SDK releases.
 
