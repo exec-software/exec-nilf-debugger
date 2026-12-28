@@ -1,5 +1,5 @@
-#include "json_rpc.hpp"
-#include "debugger_core.hpp"
+#include "../../nillsp/json_rpc.hpp"
+#include "../debugger_core.hpp"
 #include "nil_loader.hpp"
 #include "codegen.hpp"
 

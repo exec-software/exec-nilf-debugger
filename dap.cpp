@@ -1,5 +1,5 @@
 #include "dap.hpp"
-#include "json_rpc.hpp"
+#include "../nillsp/json_rpc.hpp"
 #include "debugger_core.hpp"
 
 #include <atomic>

@@ -24,11 +24,6 @@ add_executable(nildebugger
 target_compile_features(nildebugger PRIVATE cxx_std_17)
 nil_apply_version(nildebugger)
 
-target_include_directories(nildebugger PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../nillsp"
-)
-
 find_package(Threads REQUIRED)
 target_link_libraries(nildebugger PRIVATE nilcompiler_core Threads::Threads)
 
@@ -41,10 +36,6 @@ if(BUILD_TESTING)
         ../nillsp/json_rpc.cpp
     )
     target_compile_features(nildebugger_core_tests PRIVATE cxx_std_17)
-    target_include_directories(nildebugger_core_tests PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/../nillsp"
-    )
     target_link_libraries(nildebugger_core_tests PRIVATE nilcompiler_core)
     add_test(NAME nildebugger.core COMMAND nildebugger_core_tests)
 
@@ -70,8 +61,6 @@ if(BUILD_TESTING)
     add_executable(nildebugger_dap_owner_tests
         tests/dap_owner_tests.cpp debugger_core.cpp dap.cpp ../nillsp/json_rpc.cpp)
     target_compile_features(nildebugger_dap_owner_tests PRIVATE cxx_std_17)
-    target_include_directories(nildebugger_dap_owner_tests PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/../nillsp")
     target_link_libraries(nildebugger_dap_owner_tests PRIVATE nilcompiler_core Threads::Threads)
     add_test(NAME nildebugger.dap-owner COMMAND nildebugger_dap_owner_tests)
     set_tests_properties(nildebugger.dap-owner PROPERTIES TIMEOUT 20 LABELS "debugger;rc")

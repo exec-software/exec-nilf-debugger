@@ -1,5 +1,5 @@
-#include "dap.hpp"
-#include "json_rpc.hpp"
+#include "../dap.hpp"
+#include "../../nillsp/json_rpc.hpp"
 #include "../../common/private_directory.hpp"
 
 #include <algorithm>

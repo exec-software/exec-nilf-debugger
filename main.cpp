@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
-#include "json_rpc.hpp"
+#include "../nillsp/json_rpc.hpp"
 #include "debugger_core.hpp"
 #include "dap.hpp"
 #include "nil_version.hpp"
