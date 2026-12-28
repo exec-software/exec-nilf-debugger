@@ -205,6 +205,7 @@ public:
                     throw std::runtime_error("memoryMode must be safe/gc or unsafe/manual");
                 debugger_.get_vm().setMemoryMode(memory_mode == "safe" || memory_mode == "gc"
                     ? MemoryMode::SAFE_GC : MemoryMode::UNSAFE_MANUAL);
+                debugger_.get_vm().setStrictBounds(bool_arg(args, "strictBounds", false));
                 debugger_.get_vm().setArgs(program_args);
                 stop_on_entry_ = bool_arg(args, "stopOnEntry", true);
                 launched_ = true;
