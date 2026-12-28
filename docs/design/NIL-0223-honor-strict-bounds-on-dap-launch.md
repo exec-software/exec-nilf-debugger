@@ -1,4 +1,4 @@
-# NIL-0213 · Honor strict array bounds on DAP launch
+# NIL-0223 · Honor strict array bounds on DAP launch
 
 - **Status:** Implemented in the debugger source unit
 - **Scope:** `exec-nilf-debugger`, mounted at `nildebugger`

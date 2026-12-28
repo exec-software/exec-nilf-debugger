@@ -39,7 +39,7 @@ documents until the debug artifact carries a source capsule.
 
 DAP `launch` accepts `program`, `args`, `cwd`, `stopOnEntry` (default true),
 `memoryMode` (`safe`/`gc` by default, or `unsafe`/`manual`) and the optional
-boolean [`strictBounds`](docs/design/NIL-0213-honor-strict-bounds-on-dap-launch.md)
+boolean [`strictBounds`](docs/design/NIL-0223-honor-strict-bounds-on-dap-launch.md)
 (default false). Forward `strictBounds` from `nilbuild debug-build` so an
 out-of-range array access raises a fault when the project requests it.
 Only one launch is accepted per adapter process. It exposes the main VM as one
